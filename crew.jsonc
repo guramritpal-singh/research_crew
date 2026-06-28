@@ -1,0 +1,27 @@
+{
+  "name": "Research Crew",
+  "agents": ["researcher", "analyst"],
+  "tasks": [
+    {
+      "name": "research_task",
+      "description": "Research {topic}. Cover 3 key facts and 1 recent development.",
+      "expected_output": "5 bullet points summarizing {topic}.",
+      "agent": "researcher"
+    },
+    {
+      "name": "analysis_task",
+      "description": "Write a short report on {topic} using the research provided.",
+      "expected_output": "A markdown report with a 2 sentence summary and 3 key insights.",
+      "agent": "analyst",
+      "context": ["research_task"],
+      "output_file": "output/report.md",
+      "markdown": true
+    }
+  ],
+  "process": "sequential",
+  "verbose": true,
+  "memory": false,
+  "inputs": {
+    "topic": "Python"
+  }
+}
